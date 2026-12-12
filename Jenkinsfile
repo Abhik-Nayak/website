@@ -22,7 +22,7 @@ pipeline {
       }
     }
     stage('Job3: Prod') {
-      when { branch 'master' }
+      when { beforeAgent true; branch 'master' }
       agent { label 'prod' }
       steps {
         sh '''
